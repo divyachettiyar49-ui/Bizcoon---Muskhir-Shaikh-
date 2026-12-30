@@ -3,6 +3,9 @@
 // Texts marked (placeholder) are filler to replace.
 import standingImage from "../assets/Images/CONTRIBUTION/Standing.png";
 import quoteImage from "../assets/Images/QUOTE/Quote.png";
+import futureBanner1 from "../assets/Images/FUTURIS VISION/Banner 1.png";
+import futureBanner2 from "../assets/Images/FUTURIS VISION/Banner 2.png";
+import futureBanner3 from "../assets/Images/FUTURIS VISION/Banner 3.png";
 
 export const future = {
   wordmark: "/images/bizcoonlogo.png",
@@ -25,10 +28,9 @@ export const stand = {
 
 // The centre card. Slides change on their own; the arrows move them by hand.
 export const slides = [
-  { image: "/images/future/carousel-1.jpg", alt: "Print media advertising" },
-  { image: "/images/future/carousel-2.jpg", alt: "Media and publication planning" },
-  { image: "/images/future/carousel-3.jpg", alt: "Digital advertising opportunities" },
-  { image: "/images/future/carousel-4.jpg", alt: "Newspaper publication coordination" },
+  { image: futureBanner1, alt: "Futuristic vision - Banner 1" },
+  { image: futureBanner2, alt: "Futuristic vision - Banner 2" },
+  { image: futureBanner3, alt: "Futuristic vision - Banner 3" },
 ];
 export const SLIDE_INTERVAL_MS = 4500;
 

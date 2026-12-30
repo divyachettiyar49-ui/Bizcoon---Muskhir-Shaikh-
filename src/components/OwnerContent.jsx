@@ -36,7 +36,11 @@ function StoryPanel({ owner, point }) {
       <Eyebrow>{owner.eyebrow}</Eyebrow>
       <Heading lines={point.heading} />
       <p className="owner-text">{point.text}</p>
-      <img src={point.image} alt={point.imageAlt} className="owner-media-img owner-media-block" />
+      <img
+        src={point.image}
+        alt={point.imageAlt}
+        className={`owner-media-img owner-media-block${point.id === 1 ? " owner-media-first" : ""}`}
+      />
       <Eyebrow>{point.tags}</Eyebrow>
     </div>
   );

@@ -254,6 +254,10 @@
   object-fit: cover;
 }
 
+.owner-media-img.owner-media-first {
+  object-position: center 22%;
+}
+
 img.owner-media-block {
   height: auto;
 }
