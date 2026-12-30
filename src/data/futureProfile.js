@@ -2,6 +2,7 @@
 // Every image is a plain <img> — swap the file paths for your real files.
 // Texts marked (placeholder) are filler to replace.
 import standingImage from "../assets/Images/CONTRIBUTION/Standing.png";
+import quoteImage from "../assets/Images/QUOTE/Quote.png";
 
 export const future = {
   wordmark: "/images/bizcoonlogo.png",
@@ -80,6 +81,6 @@ export const quote = {
   eyebrow: "Founder's Philosophy",
   text: ["Hard work brings you", "forward; honesty builds trust."],
   by: "Mushir Shaikh · Founder",
-  portrait: standingImage,
+  portrait: quoteImage,
   portraitAlt: "Mushir Shaikh, Founder",
 };
