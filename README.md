@@ -3,7 +3,11 @@
 React + Vite, frontend only. No backend.
 
 ## Run
+Images are stored with Git LFS. Install Git LFS before cloning, then run `git lfs pull` in the repository after cloning and before starting or building the site. Use `git clone` rather than a source ZIP so Git LFS can download the image data.
+
 ```bash
+git lfs install   # once per machine
+git lfs pull
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
