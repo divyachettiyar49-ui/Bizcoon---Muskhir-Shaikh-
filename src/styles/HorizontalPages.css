@@ -1,0 +1,97 @@
+.bizcoon-pages {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #f5f1e9;
+}
+
+.bizcoon-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.bizcoon-track::-webkit-scrollbar {
+  display: none;
+}
+
+.bizcoon-page {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto; /* only scrolls when a page is taller than the screen (mobile) */
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #f5f1e9;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(137, 80, 47, 0.35) transparent;
+}
+
+/* ---- Top-right page numbers ---- */
+.bizcoon-page-nav {
+  position: fixed;
+  top: clamp(14px, 3vw, 32px);
+  right: clamp(14px, 4vw, 56px);
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+}
+
+.bizcoon-page-nav-btn {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid #8a8a8a;
+  background: transparent;
+  color: #4a4a4a;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bizcoon-page-nav-btn:hover {
+  background: rgba(23, 23, 23, 0.08);
+}
+
+.bizcoon-page-nav-btn.is-active {
+  background: #777;
+  border-color: #777;
+  color: #fff;
+}
+
+.bizcoon-page-nav-btn:focus-visible {
+  outline: 2px solid #89502f;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .bizcoon-page-nav-btn {
+    min-width: 30px;
+    height: 28px;
+    font-size: 0.7rem;
+  }
+}
+
+.bizcoon-page-nav {
+  transition: opacity 0.3s ease;
+}
+
+.bizcoon-page-nav.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Pages with several layouts handle horizontal swipes in JS (one layout per swipe). */
+.bizcoon-page.has-stages {
+  touch-action: pan-y;
+}

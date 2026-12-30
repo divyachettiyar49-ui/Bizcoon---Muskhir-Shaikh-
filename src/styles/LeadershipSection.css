@@ -1,0 +1,703 @@
+.ldr-section {
+  --ldr-red: #b0281f;
+  --ldr-strip: #a9382a;
+  --ldr-ink: #171717;
+  --ldr-tan: #bfae98;
+  --ldr-line: #8f7b66;
+  --ldr-gutter: clamp(16px, 4vw, 56px);
+  --ldr-top: clamp(64px, 10vh, 88px); /* clear of the logo on small screens */
+
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #f5f1e9;
+  color: var(--ldr-ink);
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+/* ---- Furniture ---- */
+.ldr-wordmark {
+  position: absolute;
+  top: clamp(12px, 1.5vw, 20px);
+  left: clamp(16px, 2.7vw, 40px);
+  z-index: 6;
+  width: clamp(72px, 8.2vw, 110px);
+  height: auto;
+}
+
+/* On layout 1 the logo sits on cream, on layout 2 too: nothing to adjust. */
+
+.ldr-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 10.3vw, 13rem);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgba(176, 40, 31, 0.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ldr-stages {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.ldr-stage {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(137, 80, 47, 0.35) transparent;
+}
+
+.ldr-stage > * {
+  min-height: 100%;
+}
+
+.ldr-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ldr-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ldr-red);
+  font-size: clamp(0.5rem, 0.72vw, 0.68rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ldr-eyebrow-line {
+  display: inline-block;
+  flex: none;
+  width: clamp(24px, 3vw, 40px);
+  height: 1px;
+  background: var(--ldr-red);
+}
+
+/* =========================================================
+   Layout 1 — the thinking behind the vision
+   Columns (as a share of the width): left text 14.4 · red strip 9.4 · gap 12.8
+   · message 27 · gap 12.4 · bulb 24
+   ========================================================= */
+.ldr-vision {
+  display: grid;
+  grid-template-columns: 14.4fr 9.4fr 12.8fr 27fr 1.4fr 24fr;
+  grid-template-rows: 1fr;
+  min-height: max(100%, 560px);
+}
+
+.ldr-strip {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--ldr-strip);
+}
+
+.ldr-quote-mark {
+  position: absolute;
+  top: 7%;
+  left: 52%;
+  z-index: 3;
+  width: clamp(64px, 8.7vw, 120px);
+  height: auto;
+}
+
+/* The man is a plain <img>, bottom-aligned, centred on the strip. */
+.ldr-man {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  height: 76%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.ldr-statement {
+  position: relative;
+  z-index: 4;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  margin: 28vh 0 0;
+  padding-left: clamp(20px, 3vw, 36px);
+  font-size: clamp(0.62rem, 1.05vw, 1.2rem);
+  line-height: 1.32;
+}
+
+.ldr-statement blockquote,
+.ldr-statement p {
+  margin: 0;
+}
+
+.ldr-statement span {
+  display: block;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.ldr-statement em {
+  display: block;
+  font-style: normal;
+  color: var(--ldr-red);
+}
+
+.ldr-statement em span {
+  font-weight: 600;
+}
+
+.ldr-statement figcaption {
+  display: inline-block;
+  margin-top: 0.9em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--ldr-ink);
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ldr-copy {
+  position: relative;
+  z-index: 3;
+  grid-column: 4;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+}
+
+.ldr-heading {
+  margin: clamp(10px, 1.8vh, 22px) 0 clamp(12px, 2.4vh, 28px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 4.4rem);
+  line-height: 1;
+}
+
+.ldr-heading span {
+  display: block;
+}
+
+/* All messages share one grid cell: the block is as tall as the longest message. */
+.ldr-msgs {
+  display: grid;
+}
+
+.ldr-msg {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.ldr-msg.is-active {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.ldr-msg p {
+  margin: 0 0 1em;
+  font-size: clamp(0.66rem, 0.8vw, 0.95rem);
+  line-height: 1.65;
+  color: #222;
+}
+
+.ldr-dashes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 0.6vw, 7px);
+  width: 100%;
+  margin-top: clamp(8px, 2vh, 22px);
+}
+
+.ldr-dash {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: clamp(18px, 1.8vw, 25px);
+  padding: 3px clamp(3px, 0.45vw, 6px);
+  border: 1px solid var(--ldr-tan);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ldr-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.ldr-dash-label {
+  font-size: clamp(0.42rem, 0.62vw, 0.68rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ldr-dash.is-active {
+  background: transparent;
+  color: var(--ldr-ink);
+}
+
+@media (hover: hover) {
+  .ldr-dash:hover,
+  .ldr-dash.is-active:hover {
+    background: var(--ldr-tan);
+    border-color: var(--ldr-tan);
+    color: #fff;
+  }
+}
+
+.ldr-dash:focus-visible,
+.ldr-recent-item:focus-visible,
+.ldr-socials a:focus-visible {
+  outline: 2px solid #89502f;
+  outline-offset: 3px;
+}
+
+.ldr-bulb {
+  grid-column: 6;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+  padding-right: clamp(20px, 3vw, 56px);
+}
+
+.ldr-bulb img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =========================================================
+   Layout 2 — about me, the chosen story, recent stories
+   ========================================================= */
+.ldr-stories {
+  display: grid;
+  grid-template-columns: minmax(130px, 1.45fr) minmax(0, 6.9fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 11vh clamp(24px, 4vw, 72px) 9vh clamp(20px, 3.9vw, 64px);
+}
+
+.ldr-col-title {
+  margin: 0;
+  font-size: clamp(0.7rem, 0.92vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* -- left -- */
+.ldr-about {
+  min-width: 0;
+  padding: 2vh clamp(10px, 1.6vw, 28px) 0 0;
+}
+
+.ldr-about-img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1.02;
+  margin-top: clamp(8px, 1.6vh, 16px);
+  object-fit: cover;
+  object-position: center top;
+  background: #c9bda9;
+}
+
+.ldr-about-note {
+  max-width: 16em;
+  margin: clamp(8px, 1.4vh, 14px) 0 0;
+  font-size: clamp(0.58rem, 0.74vw, 0.82rem);
+  line-height: 1.5;
+}
+
+.ldr-connect-title {
+  margin-top: clamp(22px, 6vh, 64px);
+}
+
+.ldr-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: clamp(8px, 1.4vh, 14px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ldr-socials a {
+  --ldr-icon-bg: #111;
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 1.9vw, 32px);
+  height: clamp(24px, 1.9vw, 32px);
+  border-radius: 50%;
+  background: var(--ldr-icon-bg);
+  color: #fff;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ldr-socials a:hover {
+  --ldr-icon-bg: var(--ldr-red);
+  transform: translateY(-2px);
+}
+
+.ldr-socials svg {
+  width: 58%;
+  height: 58%;
+}
+
+/* -- centre -- */
+.ldr-story {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(137, 80, 47, 0.35) transparent;
+  padding: 2vh clamp(14px, 2vw, 32px) 0;
+  border-inline: 1px solid var(--ldr-line);
+  scroll-margin-top: var(--ldr-top);
+}
+
+.ldr-story-body {
+  animation: ldr-swap 0.45s ease both;
+}
+
+.ldr-story-title {
+  margin: 0 0 clamp(6px, 1vh, 12px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.45rem, 2vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+@keyframes ldr-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ldr-story-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.7 / 1;
+  object-fit: cover;
+  background: #d9d0c2;
+}
+
+.ldr-story-text {
+  margin-top: clamp(12px, 2.4vh, 26px);
+}
+
+.ldr-story-text p {
+  margin: 0 0 1.3em;
+  font-size: clamp(0.62rem, 0.76vw, 0.9rem);
+  line-height: 1.6;
+  color: #222;
+}
+
+.ldr-story-text .ldr-story-subtitle {
+  margin-top: clamp(10px, 1.8vh, 18px);
+  color: #6c5140;
+  font-style: italic;
+}
+
+.ldr-story-section h3 {
+  margin: clamp(18px, 3vh, 30px) 0 clamp(8px, 1.2vh, 12px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 1.55vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.ldr-story-text .ldr-story-closing {
+  margin-top: clamp(20px, 3vh, 32px);
+  padding: clamp(12px, 1.8vw, 20px);
+  border-left: 2px solid var(--ldr-red);
+  background: rgba(255, 255, 255, 0.55);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1rem, 1.2vw, 1.35rem);
+}
+
+.ldr-story-text .ldr-story-editorial-note {
+  margin-top: clamp(22px, 3vh, 34px);
+  padding-top: 12px;
+  border-top: 1px solid var(--ldr-line);
+  color: #666;
+  font-size: clamp(0.58rem, 0.68vw, 0.78rem);
+}
+
+/* -- right -- */
+.ldr-recent {
+  display: none;
+  min-width: 0;
+  padding: 2vh 0 0 clamp(10px, 1.6vw, 28px);
+}
+
+.ldr-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: clamp(8px, 1.6vh, 16px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ldr-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 7px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+  color: var(--ldr-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ldr-recent-item.is-active {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(70, 45, 20, 0.1);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .ldr-recent-item:hover {
+    opacity: 0.85;
+  }
+}
+
+.ldr-recent-thumb {
+  flex: none;
+  width: clamp(24px, 2.2vw, 34px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #d9d0c2;
+}
+
+.ldr-recent-text {
+  min-width: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.ldr-recent-text strong {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(0.62rem, 0.82vw, 0.92rem);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ldr-recent-text small {
+  display: block;
+  margin-top: 1px;
+  font-weight: 500;
+  font-size: clamp(0.58rem, 0.74vw, 0.82rem);
+  color: #555;
+}
+
+/* =========================================================
+   Phones and small tablets: one column per layout, each layout scrolls
+   ========================================================= */
+@media (max-width: 860px) {
+  .ldr-vision {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    grid-template-rows: auto;
+    column-gap: clamp(18px, 6vw, 40px);
+    align-content: start;
+    min-height: 100%;
+    padding: var(--ldr-top) var(--ldr-gutter) 72px;
+  }
+
+  .ldr-strip {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: clamp(300px, 54vh, 460px);
+  }
+
+  .ldr-quote-mark {
+    top: 7%;
+    left: 52%;
+    width: min(88%, clamp(64px, 16vw, 90px));
+    display: none;
+  }
+
+  .ldr-man {
+    height: 84%;
+  }
+
+  .ldr-statement {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    padding-left: 0;
+    font-size: clamp(0.78rem, 3.6vw, 1.15rem);
+  }
+
+  .ldr-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 32px;
+  }
+
+  .ldr-heading {
+    font-size: clamp(2rem, 9vw, 3.2rem);
+  }
+
+  .ldr-eyebrow {
+    font-size: 0.65rem;
+  }
+
+  .ldr-msg p {
+    font-size: 0.86rem;
+  }
+
+  .ldr-dash {
+    min-height: 24px;
+  }
+
+  .ldr-dashes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 400px);
+  }
+
+  .ldr-dash-label {
+    font-size: clamp(0.68rem, 2.8vw, 0.82rem);
+  }
+
+  .ldr-bulb {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: center;
+    width: min(70%, 300px);
+    margin-top: 28px;
+    padding-right: 0;
+  }
+
+  /* layout 2: story first, then the list, then "About me" */
+  .ldr-stories {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    height: auto;
+    min-height: max(100%, 520px);
+    overflow: visible;
+    padding: var(--ldr-top) var(--ldr-gutter) 72px;
+  }
+
+  .ldr-story {
+    order: 1;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 0;
+    border-inline: 0;
+  }
+
+  .ldr-recent {
+    order: 2;
+    padding: 0;
+  }
+
+  .ldr-about {
+    order: 3;
+    padding: 0;
+  }
+
+  .ldr-story-img {
+    aspect-ratio: 16 / 8;
+  }
+
+  .ldr-story-text p {
+    font-size: 0.86rem;
+  }
+
+  .ldr-col-title {
+    font-size: 0.9rem;
+  }
+
+  .ldr-recent-item {
+    padding: 8px 10px;
+    gap: 12px;
+  }
+
+  .ldr-recent-thumb {
+    width: 40px;
+  }
+
+  .ldr-recent-text strong {
+    font-size: 0.9rem;
+  }
+
+  .ldr-recent-text small {
+    font-size: 0.82rem;
+  }
+
+  .ldr-about-img {
+    width: min(55%, 220px);
+  }
+
+  .ldr-about-note {
+    font-size: 0.8rem;
+  }
+
+  .ldr-connect-title {
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ldr-stages,
+  .ldr-msg,
+  .ldr-dash,
+  .ldr-recent-item,
+  .ldr-socials a {
+    transition: none;
+  }
+
+  .ldr-story-body {
+    animation: none;
+  }
+}

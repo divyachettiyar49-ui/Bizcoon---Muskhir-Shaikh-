@@ -1,0 +1,1123 @@
+.arizon-section {
+  --ar-red: #b0281f;
+  --ar-ink: #171717;
+  --ar-navy: #141c3c;
+  --ar-brown: #89502f;
+  --ar-card: #f9f6f0;
+  --ar-tile: #ece6d8;
+  --ar-gutter: clamp(16px, 4vw, 56px);
+  --ar-top: clamp(64px, 10vh, 96px);
+
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #f5f1e9;
+  color: var(--ar-ink);
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+/* ---- Fixed furniture: wordmark, watermark, layout dots ---- */
+.arizon-wordmark {
+  position: absolute;
+  top: clamp(14px, 3vw, 32px);
+  left: var(--ar-gutter);
+  z-index: 6;
+  width: clamp(88px, 10vw, 140px);
+  height: auto;
+}
+
+.arizon-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 300;
+  font-size: clamp(3.5rem, 15vw, 15rem);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgba(176, 40, 31, 0.065);
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.6s ease;
+}
+
+.arizon-section.is-stage-0 .arizon-watermark {
+  opacity: 0;
+}
+
+.arizon-section.is-stage-3 .arizon-emblem {
+  display: none;
+}
+
+.arizon-glance:focus-visible,
+.arizon-circle:focus-visible,
+.arizon-panel-dot:focus-visible,
+.arizon-label:focus-visible {
+  outline: 2px solid var(--ar-brown);
+  outline-offset: 3px;
+}
+
+/* ---- Stage strip ---- */
+.arizon-stages {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.arizon-stage {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(137, 80, 47, 0.35) transparent;
+}
+
+.arizon-stage > * {
+  min-height: 100%;
+}
+
+.arizon-logo {
+  display: block;
+  height: auto;
+}
+.arizon-logo-xl {
+  width: min(100%, clamp(280px, 40vw, 560px));
+}
+.arizon-logo-lg {
+  width: min(100%, clamp(220px, 28vw, 400px));
+}
+.arizon-logo-md {
+  width: min(100%, clamp(180px, 22vw, 330px));
+}
+
+.arizon-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ar-red);
+  font-size: clamp(0.5rem, 0.72vw, 0.68rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.arizon-eyebrow-line {
+  display: inline-block;
+  width: clamp(24px, 3vw, 40px);
+  height: 1px;
+  background: var(--ar-red);
+}
+
+.arizon-fade {
+  animation: arizon-fade 0.45s ease both;
+}
+
+@keyframes arizon-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   Layout 1 — intro
+   ========================================================= */
+.arizon-defs {
+  position: absolute;
+}
+
+.arizon-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(8px, 2vw, 32px);
+  padding: var(--ar-top) 0 clamp(16px, 4vh, 40px) var(--ar-gutter);
+}
+
+.arizon-intro-text {
+  align-self: end;
+  padding-bottom: clamp(24px, 12vh, 120px);
+  min-width: 0;
+}
+
+.arizon-intro-name {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.1vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.arizon-intro-rule {
+  position: relative;
+  display: block;
+  height: 1px;
+  margin: clamp(8px, 1.2vh, 14px) 0 clamp(10px, 1.6vh, 18px) calc(var(--ar-gutter) * -1);
+  width: calc(100% + var(--ar-gutter));
+  background: linear-gradient(90deg, transparent, #bdb6aa 40%, #bdb6aa);
+}
+
+.arizon-intro-rule::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #cfc8bb;
+}
+
+.arizon-intro-line {
+  margin: 0;
+  max-width: 9em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.9vw, 3.1rem);
+  line-height: 1.12;
+  color: #2b2b2b;
+}
+
+.arizon-intro-photo {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  align-items: center;
+  min-width: 0;
+}
+
+.arizon-blob-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(100%, 94vh);
+  aspect-ratio: 0.91 / 1;
+  object-fit: cover;
+  object-position: 44% center;
+  clip-path: url(#arizon-blob);
+}
+
+.arizon-glance {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  margin-right: clamp(34px, 5vw, 70px);
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ar-ink);
+  cursor: pointer;
+}
+
+.arizon-glance-label {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.15vw, 1.15rem);
+  white-space: nowrap;
+}
+
+.arizon-glance-rule {
+  width: clamp(18px, 3.4vw, 52px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bdb6aa);
+}
+
+.arizon-glance-ring {
+  width: clamp(30px, 3.2vw, 44px);
+  height: auto;
+  fill: none;
+  overflow: visible;
+}
+
+.arizon-glance-ring circle:first-child {
+  stroke: var(--ar-ink);
+  stroke-width: 2.2;
+  stroke-dasharray: 88 12.5;
+  transform: rotate(-157.5deg);
+  transform-origin: 20px 20px;
+  transition: stroke 0.3s ease, transform 0.8s ease;
+}
+
+.arizon-glance-dot {
+  fill: var(--ar-red);
+  stroke: none;
+}
+
+.arizon-glance:hover .arizon-glance-ring circle:first-child {
+  stroke: var(--ar-red);
+  transform: rotate(202.5deg);
+}
+
+/* =========================================================
+   Layout 2 — Arizon hero
+   ========================================================= */
+.arizon-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ar-top) var(--ar-gutter) var(--ar-gutter);
+}
+
+.arizon-hero-block {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vh, 18px);
+  width: min(100%, clamp(300px, 52vw, 700px));
+}
+
+.arizon-hero-text {
+  margin: 0;
+  max-width: 44em;
+  font-size: clamp(0.62rem, 0.82vw, 0.78rem);
+  line-height: 1.7;
+  color: #2a2a2a;
+}
+
+.arizon-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(12px, 1.8vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ar-red);
+  font-size: clamp(0.58rem, 0.78vw, 0.72rem);
+}
+
+.arizon-contacts li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arizon-contacts a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.arizon-contacts a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   Layout 3 — map + numbers + vision / mission / ecosystem
+   ========================================================= */
+.arizon-glance-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  align-items: center;
+  column-gap: clamp(12px, 2.4vw, 40px);
+  padding: var(--ar-top) clamp(28px, 4vw, 56px) clamp(16px, 3vh, 32px) var(--ar-gutter);
+}
+
+.arizon-glance-map {
+  min-width: 0;
+}
+
+.arizon-map {
+  position: relative;
+  width: 100%;
+  max-width: calc(78vh * 762 / 672);
+  margin-inline: auto;
+}
+
+.arizon-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.arizon-region {
+  fill: #fffdf8;
+  stroke: #cdbfae;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.3s ease;
+}
+
+.arizon-region.is-presence {
+  fill: var(--region-fill);
+  stroke: #fffdf8;
+  cursor: pointer;
+  outline: none;
+}
+
+.arizon-region.is-presence:hover,
+.arizon-region.is-presence.is-active {
+  filter: brightness(0.82);
+}
+
+.arizon-region.is-presence:focus-visible {
+  stroke: var(--ar-ink);
+  stroke-width: 2;
+}
+
+.arizon-leader {
+  fill: none;
+  stroke: #b9a690;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: stroke 0.3s ease;
+}
+
+.arizon-callout.is-active .arizon-leader {
+  stroke: var(--ar-red);
+}
+
+.arizon-pin {
+  pointer-events: none;
+}
+
+.arizon-pin-bg {
+  fill: rgba(255, 255, 255, 0.28);
+  transition: fill 0.3s ease;
+}
+
+.arizon-pin-shape {
+  fill: #fff;
+}
+
+.arizon-pin-hole {
+  fill: var(--region-fill, #89502f);
+  fill: #6f3d22;
+}
+
+.arizon-callout.is-active .arizon-pin-bg {
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+.arizon-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--ar-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.arizon-label.is-active {
+  border-bottom-color: var(--ar-red);
+}
+
+.arizon-label-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(0.78rem, 1.15vw, 1.15rem);
+  line-height: 1.1;
+  transition: color 0.3s ease;
+}
+
+.arizon-label.is-active .arizon-label-name {
+  color: var(--ar-red);
+}
+
+.arizon-label-text {
+  font-size: clamp(0.46rem, 0.58vw, 0.62rem);
+  line-height: 1.5;
+  color: #4a4a4a;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.arizon-label.is-active .arizon-label-text {
+  -webkit-line-clamp: unset;
+}
+
+.arizon-map-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 14px));
+  padding: 4px 9px;
+  background: var(--ar-ink);
+  color: #f5f1e9;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.arizon-glance-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vh, 20px);
+  min-width: 0;
+}
+
+.arizon-glance-head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vh, 12px);
+}
+
+.arizon-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "stats vision mission"
+    "stats eco eco";
+  gap: clamp(8px, 1.2vw, 14px);
+}
+
+.arizon-card {
+  min-width: 0;
+  padding: clamp(10px, 1.4vw, 18px);
+  border: 1px solid rgba(137, 80, 47, 0.1);
+  border-radius: 8px;
+  background: var(--ar-card);
+}
+
+.arizon-card h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.15vw, 1.15rem);
+}
+
+.arizon-card p {
+  margin: 0;
+  font-size: clamp(0.5rem, 0.66vw, 0.66rem);
+  line-height: 1.6;
+  color: #3a3a3a;
+}
+
+.arizon-stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: clamp(6px, 0.8vw, 10px);
+}
+
+.arizon-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: clamp(8px, 1vw, 12px) clamp(6px, 0.9vw, 12px);
+  border-radius: 6px;
+  background: #fff;
+  color: #3a3a3a;
+}
+
+.arizon-stat:nth-child(4n + 1),
+.arizon-stat:nth-child(4n + 4) {
+  background: var(--ar-tile);
+}
+
+.arizon-stat svg {
+  color: #7a8f6a;
+}
+
+.arizon-stat strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.35vw, 1.4rem);
+  line-height: 1;
+  color: var(--ar-ink);
+}
+
+.arizon-stat span {
+  font-size: clamp(0.44rem, 0.56vw, 0.58rem);
+  line-height: 1.3;
+  font-weight: bold;
+}
+
+.arizon-vision,
+.arizon-mission {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arizon-vision {
+  grid-area: vision;
+}
+.arizon-mission {
+  grid-area: mission;
+}
+
+.arizon-vision > svg,
+.arizon-mission > svg {
+  position: absolute;
+  top: clamp(8px, 1.1vw, 14px);
+  right: clamp(8px, 1.1vw, 14px);
+  color: var(--ar-ink);
+}
+
+.arizon-ecosystem {
+  grid-area: eco;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arizon-ecosystem ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 0.9vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arizon-ecosystem li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.arizon-ecosystem img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.15 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.arizon-ecosystem span {
+  font-size: clamp(0.42rem, 0.55vw, 0.56rem);
+  line-height: 1.25;
+  color: #3a3a3a;
+}
+
+/* =========================================================
+   Layout 4 — journey timeline
+   ========================================================= */
+.arizon-story {
+  position: relative;
+  min-height: 100%;
+}
+
+.arizon-story-head {
+  position: absolute;
+  top: max(calc(var(--ar-top) + 16px), 72px);
+  left: var(--ar-gutter);
+  z-index: 1;
+  width: clamp(250px, 26vw, 390px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.arizon-story-head .arizon-eyebrow {
+  gap: 7px;
+  font-size: clamp(0.62rem, 0.95vw, 0.8rem);
+}
+
+.arizon-story-head .arizon-eyebrow-line {
+  width: clamp(24px, 2.6vw, 34px);
+}
+
+.arizon-story-head .arizon-logo {
+  width: min(24vw, 340px);
+  height: auto;
+  margin-top: 10px;
+}
+
+.arizon-story-heading {
+  margin: clamp(12px, 2.5vh, 24px) 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.7vw, 2.55rem);
+  line-height: 1.02;
+}
+
+.arizon-story-heading span {
+  display: block;
+}
+
+.arizon-story-accent {
+  color: var(--ar-red);
+}
+
+.arizon-story-range {
+  margin-top: 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.55em;
+  color: var(--ar-brown);
+}
+
+.arizon-timeline {
+  position: absolute;
+  inset: 40% 0 0;
+  z-index: 3;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(137, 80, 47, 0.35) transparent;
+}
+
+.arizon-timeline-track {
+  position: relative;
+  height: 100%;
+}
+
+.arizon-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.arizon-curve path {
+  fill: none;
+  stroke: #8f877b;
+  stroke-width: 0.8;
+  stroke-dasharray: 1 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.arizon-milestones {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arizon-milestone {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transform: translate(-50%, -50%);
+}
+
+.arizon-circle {
+  width: clamp(40px, 4.4vw, 58px);
+  aspect-ratio: 1 / 1;
+  padding: 5px;
+  border: 1px solid #d8d1c5;
+  border-radius: 50%;
+  background: #f7f3eb;
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.arizon-circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0.12;
+}
+
+.arizon-circle.is-active img {
+  opacity: 1;
+}
+
+.arizon-circle:hover {
+  transform: scale(1.08);
+}
+
+.arizon-circle.is-active {
+  border-color: var(--ar-red);
+  box-shadow: 0 0 0 3px rgba(176, 40, 31, 0.15);
+}
+
+.arizon-circle-year {
+  min-width: 28px;
+  margin-top: -3px;
+  padding: 1px 3px;
+  border-radius: 2px;
+  background: #fff;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: clamp(0.38rem, 0.48vw, 0.5rem);
+  text-align: center;
+  color: #5a5a5a;
+}
+
+.arizon-panel {
+  position: absolute;
+  right: clamp(40px, 4.5vw, 62px);
+  bottom: clamp(10px, 0vh, 56px);
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 1vw, 14px);
+  width: min(24%, 320px);
+  pointer-events: auto;
+}
+
+.arizon-panel-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 4px clamp(10px, 1.1vw, 15px) 4px 0;
+  border-right: 1px solid var(--ar-red);
+}
+
+.arizon-panel-dot {
+  width: clamp(32px, 3.2vw, 42px);
+  aspect-ratio: 1 / 1;
+  padding: 2px;
+  border: 1.5px solid var(--ar-red);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.3s ease, background 0.3s ease;
+}
+
+.arizon-panel-dot img {
+  display: none;
+}
+
+.arizon-panel-dot:hover,
+.arizon-panel-dot.is-active {
+  opacity: 1;
+}
+
+.arizon-panel-dot.is-active {
+  background: var(--ar-red);
+}
+
+.arizon-panel-body {
+  min-width: 0;
+}
+
+.arizon-panel.is-intro {
+  width: min(28%, 360px);
+}
+
+.arizon-panel.is-intro .arizon-panel-title {
+  color: var(--ar-red);
+}
+
+.arizon-panel-year {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1;
+  color: var(--ar-red);
+}
+
+.arizon-panel-title {
+  margin: 4px 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(0.35rem, 2vw, 1.5rem);
+  line-height: 1.15;
+}
+
+.arizon-panel-text {
+  margin: 0;
+  font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+  line-height: 1.55;
+  color: #3a3a3a;
+}
+
+.arizon-emblem {
+  position: absolute;
+  left: var(--ar-gutter);
+  bottom: clamp(10px, 3vh, 28px);
+  width: clamp(28px, 3.2vw, 44px);
+  height: auto;
+  z-index: 2;
+}
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+@media (max-width: 1024px) {
+  .arizon-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.9fr);
+  }
+
+  .arizon-glance-stage {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
+  }
+
+  .arizon-panel {
+    width: min(36%, 380px);
+  }
+}
+
+/* Layout 3 stacks earlier than the rest: its card grid needs the width */
+@media (max-width: 900px) {
+  /* glance */
+  .arizon-glance-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding: var(--ar-top) var(--ar-gutter) 36px;
+  }
+
+  .arizon-glance-main {
+    order: 1;
+  }
+  .arizon-glance-map {
+    order: 2;
+  }
+
+  .arizon-map {
+    max-width: 520px;
+  }
+
+  .arizon-label-name {
+    font-size: 0.85rem;
+  }
+  .arizon-label-text {
+    font-size: 0.5rem;
+  }
+
+  .arizon-cards {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "stats stats"
+      "vision mission"
+      "eco eco";
+  }
+
+  .arizon-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .arizon-stat:nth-child(4n + 1),
+  .arizon-stat:nth-child(4n + 4) {
+    background: #fff;
+  }
+  .arizon-stat:nth-child(odd) {
+    background: var(--ar-tile);
+  }
+
+  .arizon-stat strong {
+    font-size: 1.25rem;
+  }
+  .arizon-stat span {
+    font-size: 0.56rem;
+  }
+
+  .arizon-card h3 {
+    font-size: 1.05rem;
+  }
+  .arizon-card p {
+    font-size: 0.68rem;
+  }
+  .arizon-ecosystem span {
+    font-size: 0.56rem;
+  }
+}
+
+/* =========================================================
+   Mobile: everything stacks, each layout scrolls vertically
+   ========================================================= */
+@media (max-width: 760px) {
+  .arizon-section {
+    --ar-top: 76px;
+  }
+
+  .arizon-watermark {
+    font-size: 22vw;
+  }
+
+  /* intro */
+  .arizon-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: var(--ar-top) var(--ar-gutter) 32px;
+  }
+
+  .arizon-intro-text {
+    order: 2;
+    align-self: stretch;
+    padding-bottom: 0;
+  }
+
+  .arizon-intro-rule {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .arizon-intro-line {
+    max-width: none;
+    font-size: clamp(1.4rem, 7vw, 2rem);
+  }
+
+  .arizon-intro-name {
+    font-size: clamp(1.7rem, 8vw, 2.4rem);
+  }
+
+  .arizon-intro-photo {
+    order: 1;
+    align-self: center;
+    width: min(78vw, 340px);
+  }
+
+  .arizon-blob-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .arizon-glance {
+    order: 3;
+    justify-self: auto;
+    margin: 4px 0 0;
+  }
+
+  .arizon-glance-label {
+    font-size: 1.05rem;
+  }
+
+  .arizon-glance-ring {
+    width: 38px;
+  }
+
+  /* hero */
+  .arizon-hero {
+    align-items: flex-start;
+    padding-top: calc(var(--ar-top) + 24px);
+  }
+
+  .arizon-hero-text {
+    font-size: 0.78rem;
+  }
+
+  .arizon-contacts {
+    flex-direction: column;
+    font-size: 0.75rem;
+  }
+
+  .arizon-eyebrow {
+    font-size: 0.6rem;
+  }
+
+  /* story */
+  .arizon-story {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: var(--ar-top) var(--ar-gutter) 36px;
+  }
+
+  .arizon-story-head,
+  .arizon-timeline,
+  .arizon-panel,
+  .arizon-emblem {
+    position: static;
+    inset: auto;
+  }
+
+  .arizon-story-heading {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .arizon-story-head .arizon-logo {
+    width: min(80vw, 420px);
+  }
+
+  .arizon-curve {
+    display: none;
+  }
+
+  .arizon-timeline-track {
+    width: max-content !important;
+    min-width: 100%;
+    height: auto;
+  }
+
+  .arizon-timeline {
+    width: 100%;
+  }
+
+  .arizon-milestones {
+    position: static;
+    display: flex;
+    width: max-content;
+    gap: 18px;
+  }
+
+  .arizon-milestone {
+    position: static;
+    flex: 0 0 58px;
+    transform: none;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  .arizon-circle {
+    width: min(100%, 56px);
+  }
+
+  .arizon-circle-year {
+    font-size: 0.6rem;
+  }
+
+  .arizon-panel {
+    width: 100%;
+  }
+
+  .arizon-panel.is-intro {
+    width: 100%;
+  }
+
+  .arizon-panel-dot {
+    width: 34px;
+  }
+
+  .arizon-panel-year {
+    font-size: 2.4rem;
+  }
+  .arizon-panel-title {
+    font-size: 1.3rem;
+  }
+  .arizon-panel-text {
+    font-size: 0.8rem;
+  }
+
+  .arizon-emblem {
+    width: 40px;
+  }
+
+  .arizon-intro,
+  .arizon-glance-stage,
+  .arizon-story,
+  .arizon-hero {
+    padding-bottom: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arizon-stages,
+  .arizon-fade,
+  .arizon-glance-ring circle,
+  .arizon-circle,
+  .arizon-region,
+  .arizon-label {
+    transition: none;
+    animation: none;
+  }
+}

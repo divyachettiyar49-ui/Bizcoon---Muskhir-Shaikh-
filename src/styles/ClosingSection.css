@@ -1,0 +1,89 @@
+.close-section {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  padding: 0 clamp(20px, 9.5vw, 180px) 23vh;
+  background: #ab2a22;
+  color: #f5f1e9;
+}
+
+/* Large, faint BIZCOON behind everything. It is wider than the screen on purpose,
+   so the first and last letters run off the edges. */
+.close-wordmark {
+  position: absolute;
+  top: 5%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(5rem, 20.5vw, 25rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: rgba(245, 241, 233, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+
+.close-wordmark img {
+  display: block;
+  height: 0.86em;
+  width: auto;
+  margin: 0 0.04em;
+  opacity: 0.07;
+}
+
+.close-message {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 36px);
+}
+
+.close-mark {
+  flex: none;
+  width: auto;
+  height: clamp(52px, 7.4vw, 130px);
+}
+
+.close-text {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 3.9vw, 4.4rem);
+  line-height: 1.16;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.close-text span {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .close-section {
+    padding-inline: var(--ldr-gutter, 20px);
+    padding-bottom: 20vh;
+  }
+
+  .close-message {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .close-text {
+    font-size: clamp(1.15rem, 5.4vw, 1.8rem);
+  }
+
+  .close-mark {
+    height: clamp(44px, 14vw, 72px);
+  }
+}

@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-label: "Space Mono", ui-monospace, monospace;
+  --type-page-heading: clamp(2rem, 3.6vw, 4rem);
+  --type-body: clamp(0.8rem, 0.92vw, 1rem);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: #f5f1e9;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+/* Keep the main heading and body copy consistent across every page. */
+.bizcoon-heading,
+.owner-heading,
+.arizon-intro-name,
+.arizon-story-heading,
+
+.prod-name,
+.imp-heading,
+.fut-heading,
+.ldr-heading,
+.close-text,
+.fut-quote-text {
+  font-family: var(--font-heading);
+  font-size: var(--type-page-heading);
+}
+
+.owner-text,
+.arizon-hero-text,
+.arizon-panel-text,
+.arizon-card p,
+.prod-circle p,
+.prod-text,
+.imp-lead,
+.imp-centre-text,
+.fut-para,
+.fut-panel-text,
+.fut-flip-text,
+.ldr-msg p,
+.ldr-story-text p {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+}
+
+.bizcoon-state-person {
+  margin: 0;
+  color: #ac2a21;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --type-page-heading: clamp(1.75rem, 7vw, 2.8rem);
+    --type-body: clamp(0.85rem, 3.8vw, 1rem);
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Make controls feel clickable, then briefly flash while pressed. */
+button,
+[role="button"],
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+[role="button"],
+a[href] {
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+button:not(:disabled):hover,
+[role="button"]:hover,
+a[href]:hover {
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  [role="button"],
+  a[href] {
+    transition: none;
+  }
+
+}
+
+nav.bizcoon-page-nav{
+  display: none;
+}

@@ -1,0 +1,621 @@
+.fut-section {
+  --fut-red: #b0281f;
+  --fut-ink: #171717;
+  --fut-brown: #7a4528;
+  --fut-line: #d5cfc4;
+  --fut-gutter: clamp(16px, 4vw, 56px);
+  --fut-top: 17vh;
+
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #f5f1e9;
+  color: var(--fut-ink);
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+/* ---- Furniture ---- */
+.fut-wordmark {
+  position: absolute;
+  top: clamp(14px, 3vw, 32px);
+  left: var(--fut-gutter);
+  z-index: 6;
+  width: clamp(88px, 10vw, 140px);
+  height: auto;
+}
+
+.fut-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 300;
+  font-size: clamp(3.5rem, 15vw, 15rem);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgba(176, 40, 31, 0.065);
+  pointer-events: none;
+  user-select: none;
+}
+
+.fut-stages {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.fut-stage {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(137, 80, 47, 0.35) transparent;
+}
+
+.fut-stage > * {
+  min-height: 100%;
+}
+
+.fut-defs {
+  position: absolute;
+}
+
+.fut-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--fut-red);
+  font-size: clamp(0.5rem, 0.72vw, 0.68rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fut-eyebrow-line {
+  display: inline-block;
+  flex: none;
+  width: clamp(24px, 3vw, 40px);
+  height: 1px;
+  background: var(--fut-red);
+}
+
+/* =========================================================
+   Layout 1 — where we stand
+   ========================================================= */
+.fut-stand {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.05fr) minmax(0, 1.2fr);
+  column-gap: clamp(16px, 3.2vw, 56px);
+  padding: 0 clamp(28px, 5.5vw, 96px) 0 var(--fut-gutter);
+}
+
+.fut-lead {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fut-person {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: clamp(10px, 1.6vw, 24px);
+}
+
+.fut-arch {
+  flex: none;
+  width: min(52%, 26vh);
+  aspect-ratio: 3 / 5;
+  overflow: hidden;
+  border-radius: 0 0 999px 999px;
+  background: #8b1a14;
+}
+
+.fut-arch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.fut-name {
+  align-self: flex-end;
+  margin: 0 0 14%;
+  text-align: right;
+}
+
+.fut-name span {
+  display: block;
+  font-size: clamp(0.62rem, 0.9vw, 0.95rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fut-name small {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(0.5rem, 0.62vw, 0.68rem);
+  letter-spacing: 0.04em;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.fut-copy {
+  padding-top: clamp(10px, 2.4vh, 28px);
+}
+
+.fut-heading {
+  margin: clamp(10px, 1.6vh, 20px) 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.5vw, 4rem);
+  line-height: 1.02;
+}
+
+.fut-heading span {
+  display: block;
+}
+
+.fut-para {
+  /* max-width: 26em; */
+  margin: clamp(12px, 2vh, 24px) 0 0;
+  font-size: clamp(0.72rem, 0.82vw, 0.92rem);
+  line-height: 1.65;
+  color: #333;
+}
+
+/* ---- Centre carousel ---- */
+.fut-mid {
+  align-self: start;
+  margin-top: var(--fut-top);
+  min-width: 0;
+}
+
+.fut-carousel {
+  position: relative;
+  width: min(100%, 46vh);
+  margin-inline: auto;
+  aspect-ratio: 0.66;
+  overflow: hidden;
+  border-radius: clamp(16px, 2.2vw, 28px);
+  background: #d9d0c2;
+}
+
+.fut-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.fut-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.fut-slide.is-current {
+  opacity: 1;
+}
+
+.fut-arrow {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.fut-arrow.is-prev {
+  left: 10px;
+}
+
+.fut-arrow.is-next {
+  right: 10px;
+}
+
+.fut-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fut-arrow:hover {
+  background: #fff;
+}
+
+.fut-arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--fut-brown);
+}
+
+/* ---- Right: list + panel ---- */
+.fut-side {
+  align-self: start;
+  margin-top: var(--fut-top);
+  min-width: 0;
+}
+
+.fut-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fut-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: clamp(8px, 1.4vh, 14px) 0;
+  border: 0;
+  border-bottom: 1px solid var(--fut-line);
+  background: none;
+  color: var(--fut-ink);
+  font: inherit;
+  font-size: clamp(0.7rem, 0.85vw, 0.95rem);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fut-row-value {
+  font-weight: 600;
+  text-align: right;
+  transition: color 0.25s ease;
+}
+
+.fut-row.is-open .fut-row-value {
+  color: var(--fut-red);
+}
+
+@media (hover: hover) {
+  .fut-row:hover .fut-row-value {
+    color: var(--fut-red);
+  }
+}
+
+.fut-row:focus-visible,
+.fut-flip:focus-visible {
+  outline: 2px solid var(--fut-brown);
+  outline-offset: 3px;
+}
+
+/* The panel opens by growing from zero height, which pushes nothing above it. */
+.fut-panel-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fut-panel-wrap.is-open {
+  grid-template-rows: 1fr;
+}
+
+.fut-panel-clip {
+  min-height: 0;
+  margin: 0 -16px;
+  padding: 0 16px;
+  overflow: hidden;
+}
+
+.fut-panel {
+  position: relative;
+  margin: clamp(12px, 2.4vh, 24px) 0 28px;
+  padding: clamp(16px, 2.4vh, 26px) clamp(14px, 1.6vw, 24px) clamp(14px, 2vh, 22px);
+  border-radius: 16px;
+  background: #fffdf9;
+  box-shadow: 0 8px 26px rgba(70, 45, 20, 0.14);
+}
+
+.fut-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(14px, 1.6vw, 24px);
+  width: clamp(32px, 3.6vw, 52px);
+  height: 2px;
+  background: var(--fut-red);
+}
+
+.fut-panel-body {
+  animation: fut-swap 0.4s ease both;
+}
+
+@keyframes fut-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fut-panel-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.8vw, 2rem);
+  line-height: 1.1;
+}
+
+.fut-panel-text {
+  max-width: 30em;
+  margin: clamp(6px, 1vh, 12px) 0 0;
+  font-size: clamp(0.68rem, 0.78vw, 0.88rem);
+  line-height: 1.6;
+  color: #333;
+}
+
+.fut-flips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 12px);
+  margin-top: clamp(12px, 2vh, 22px);
+}
+
+/* ---- Flip cards ---- */
+.fut-flip {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  aspect-ratio: 1 / 1.05;
+  perspective: 800px;
+}
+
+.fut-flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+.fut-flip.is-flipped .fut-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.fut-flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 10%;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.fut-flip-face.is-front {
+  background: var(--fut-brown);
+  color: #fff;
+}
+
+.fut-flip-face.is-back {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background: #efe3d3;
+  color: #3b2415;
+  transform: rotateY(180deg);
+}
+
+.fut-flip-back-scroll {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 69, 40, 0.55) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fut-flip-back-scroll:focus-visible {
+  outline: 2px solid var(--fut-brown);
+  outline-offset: -3px;
+}
+
+.fut-flip-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(0.82rem, 1.1vw, 1.2rem);
+  line-height: 1.08;
+}
+
+.fut-flip-title span {
+  display: block;
+}
+
+.fut-flip-hint {
+  position: absolute;
+  top: 7%;
+  right: 7%;
+  width: 11%;
+  height: auto;
+  opacity: 0.6;
+}
+
+.fut-flip-text {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.6rem, 0.72vw, 0.8rem);
+  line-height: 1.45;
+}
+
+/* =========================================================
+   Layout 2 — quote
+   ========================================================= */
+.fut-quote {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(20px, 3vw, 56px);
+  padding: 6vh clamp(20px, 5vw, 96px) 0 clamp(80px, 17.5vw, 340px);
+}
+
+.fut-c {
+  height: min(72vh, 70vw);
+  aspect-ratio: 185 / 327;
+  overflow: hidden;
+  background: #6b4025;
+  clip-path: url(#fut-c-shape);
+}
+
+.fut-c img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.fut-quote-body {
+  margin: 0;
+  min-width: 0;
+}
+
+.fut-quote-text {
+  margin: clamp(10px, 2vh, 22px) 0 clamp(14px, 2.6vh, 28px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 4.6rem);
+  line-height: 1.06;
+}
+
+.fut-quote-text span {
+  display: block;
+}
+
+.fut-quote-by {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(0.55rem, 0.7vw, 0.75rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.fut-quote-by .fut-eyebrow-line {
+  background: var(--fut-red);
+}
+
+/* ---- Phones and small tablets: one column per layout, each layout scrolls ---- */
+@media (max-width: 860px) {
+  .fut-section {
+    --fut-top: 0px;
+  }
+
+  .fut-stand {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(64px, 10vh, 88px) var(--fut-gutter) 64px;
+  }
+
+  .fut-person {
+    align-items: flex-start;
+    margin-top: calc(clamp(64px, 10vh, 88px) * -1);
+  }
+
+  .fut-arch {
+    width: min(36vw, 150px);
+  }
+
+  .fut-name {
+    flex: 1;
+    margin-bottom: 8%;
+    text-align: right;
+  }
+
+  .fut-mid,
+  .fut-side {
+    align-self: stretch;
+    margin-top: 28px;
+  }
+
+  .fut-carousel {
+    width: min(100%, 440px);
+    aspect-ratio: 4 / 3;
+  }
+
+  .fut-quote {
+    display: flex;
+    /* flex-direction: column; */
+    /* align-items: flex-start; */
+    gap: 28px;
+    /* padding: clamp(64px, 10vh, 88px) var(--fut-gutter) 64px; */
+  }
+
+  .fut-c {
+    height: min(52vh, 360px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fut-slide,
+  .fut-panel-wrap,
+  .fut-row-value {
+    transition: none;
+  }
+
+  .fut-panel-body {
+    animation: none;
+  }
+
+  .fut-flip-inner {
+    transition: none;
+    transform: none !important;
+  }
+
+  .fut-flip-face.is-back {
+    transform: none;
+    opacity: 0;
+  }
+
+  .fut-flip.is-flipped .fut-flip-face.is-back {
+    opacity: 1;
+  }
+
+  .fut-flip.is-flipped .fut-flip-face.is-front {
+    opacity: 0;
+  }
+}
+
+@media (max-width:425px) {
+  .fut-quote {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 28px;
+    /* padding: 20px; */
+  }
+  
+}

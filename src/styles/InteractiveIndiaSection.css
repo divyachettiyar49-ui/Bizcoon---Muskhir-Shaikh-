@@ -1,0 +1,213 @@
+.bizcoon-section {
+  --bizcoon-bg: #f6f2e7;
+  --bizcoon-brown: #89502f;
+  --bizcoon-ink: #171717;
+  --bizcoon-logo-size: clamp(76px, 10vw, 148px);
+  --bizcoon-gutter: clamp(16px, 4vw, 56px);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(16px, 4vw, 72px);
+  min-height: 100%;
+  padding: clamp(12px, 2.5vh, 28px) var(--bizcoon-gutter) var(--bizcoon-gutter);
+  background: var(--bizcoon-bg);
+  color: var(--bizcoon-ink);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ---- Logo (top-left, as in the reference) ---- */
+.bizcoon-header-logo {
+  position: absolute;
+  top: var(--bizcoon-gutter);
+  left: var(--bizcoon-gutter);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--bizcoon-logo-size);
+  aspect-ratio: 1 / 1;
+  border: 1px dotted rgba(137, 80, 47, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bizcoon-header-logo::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: #fffdf9;
+}
+
+.bizcoon-logo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 68%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* ---- Map column ---- */
+.bizcoon-map-col {
+  /* leave room on the left so the logo never sits on top of the map */
+  padding-left: calc(var(--bizcoon-logo-size) * 0.55);
+  min-width: 0;
+}
+
+/* ---- Content column ---- */
+.bizcoon-content-col {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.bizcoon-state-content {
+  display: flex;
+  flex-direction: column;
+  /* gap: clamp(24px, 5vw, 64px); */
+  gap: 20px;
+  width: 100%;
+}
+
+.bizcoon-heading {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.6vw, 4rem);
+  line-height: 1.22;
+  letter-spacing: 0.005em;
+  color: var(--bizcoon-ink);
+}
+
+.bizcoon-heading-line {
+  display: block;
+}
+
+.bizcoon-brand-logo {
+  display: block;
+  width: min(100%, clamp(220px, 22vw, 460px));
+  height: auto;
+  animation: bizcoon-fade 0.35s ease;
+}
+
+@keyframes bizcoon-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- Tablet: tighten, keep side-by-side ---- */
+@media (max-width: 1024px) {
+  .bizcoon-section {
+    --bizcoon-logo-size: clamp(76px, 12vw, 120px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+/* ---- Mobile / narrow tablet: stack ---- */
+@media (max-width: 760px) {
+  .bizcoon-section {
+    --bizcoon-logo-size: clamp(76px, 20vw, 112px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "logo" "content" "map";
+    row-gap: clamp(20px, 6vw, 36px);
+    align-items: start;
+    min-height: 0;
+  }
+
+  .bizcoon-header-logo {
+    position: static;
+    grid-area: logo;
+    justify-self: start;
+  }
+
+  .bizcoon-content-col {
+    grid-area: content;
+  }
+
+  .bizcoon-map-col {
+    grid-area: map;
+    padding-left: 0;
+  }
+
+  .bizcoon-state-content {
+    gap: 24px;
+  }
+
+  .bizcoon-heading {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .bizcoon-brand-logo {
+    width: min(78%, 340px);
+  }
+
+  .india-map-wrap {
+    max-width: min(100%, 520px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bizcoon-brand-logo {
+    animation: none;
+  }
+}
+
+@media (max-width:425px) {
+  .bizcoon-header-logo::before {
+    background-color: unset !important;
+  }
+
+  .owner-wordmark,
+  .arizon-wordmark,
+  .prod-wordmark {
+    width: 20% !important;
+  }
+
+  .bizcoon-page-nav {
+    display: none;
+  }
+
+  .close-wordmark {
+    font-size: 57px !important;
+  }
+
+  .prod-circle p {
+    font-size: 10px !important;
+  }
+
+  h2.prod-duo-heading {
+    font-size: 13px !important;
+  }
+
+  .prod-circle {
+    width: 63%;
+  }
+
+  h2.imp-heading {
+    font-size: 18px;
+  }
+
+  p.imp-lead,
+  p.imp-centre-text {
+    font-size: 12px;
+  }
+
+  h3.imp-centre-title {
+    font-size: 15px;
+  }
+
+}
+
+.prod-circle h3 {
+  margin-left: 10px;
+}

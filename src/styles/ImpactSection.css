@@ -1,0 +1,393 @@
+.imp-section {
+  --imp-red: #b0281f;
+  --imp-ink: #171717;
+  --imp-gutter: clamp(16px, 4vw, 56px);
+  /* Leave clear space under the fixed wordmark before the portrait starts. */
+  --imp-top: clamp(88px, 14vh, 120px);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(110px, 15vw, 250px) minmax(0, 0.9fr) minmax(0, 1.25fr);
+  column-gap: clamp(16px, 2.6vw, 44px);
+  height: 100%;
+  padding: 0 var(--imp-gutter) 0 clamp(12px, 2vw, 32px);
+  overflow: hidden;
+  background: #f5f1e9;
+  color: var(--imp-ink);
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+/* ---- Furniture ---- */
+.imp-wordmark {
+  position: absolute;
+  top: clamp(14px, 3vw, 32px);
+  left: clamp(12px, 2vw, 32px);
+  z-index: 6;
+  width: clamp(88px, 10vw, 140px);
+  height: auto;
+}
+
+.imp-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 300;
+  font-size: clamp(3.5rem, 15vw, 15rem);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgba(176, 40, 31, 0.065);
+  pointer-events: none;
+  user-select: none;
+}
+
+.imp-section > :not(.imp-wordmark):not(.imp-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Founder, in an arch that hangs from the logo line ---- */
+.imp-portrait {
+  align-self: stretch;
+  margin: var(--imp-top) 0 clamp(4px, 1vh, 12px);
+  overflow: hidden;
+  border-radius: 0 0 999px 999px;
+  background: #c8bdb0;
+}
+
+.imp-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* ---- Gujarat label, heading ---- */
+.imp-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(4px, 1vh, 84px);
+  padding-top: var(--imp-top);
+  min-width: 0;
+}
+
+.imp-state {
+  position: relative;
+  width: min(100%, clamp(150px, 15.5vw, 280px));
+  aspect-ratio: 1 / 0.82;
+}
+
+.imp-state-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #e4dccf;
+}
+
+.imp-state-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-left: 18%;
+  gap: 4px;
+}
+
+.imp-state-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1.1vw, 1.2rem);
+  color: #4a4a4a;
+}
+
+.imp-state-logo {
+  width: clamp(64px, 7vw, 120px);
+  height: auto;
+}
+
+.imp-state-person {
+  margin-top: clamp(8px, 1.4vh, 16px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.5vw, 1.7rem);
+}
+
+.imp-heading {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.6vw, 4.2rem);
+  line-height: 1.04;
+}
+
+.imp-heading span {
+  display: block;
+}
+
+.imp-lead {
+  max-width: 24em;
+  margin: clamp(14px, 2.4vh, 28px) 0 0;
+  font-size: clamp(0.72rem, 0.85vw, 0.95rem);
+  line-height: 1.6;
+  color: #3a3a3a;
+}
+
+/* ---- Ring ---- */
+.imp-ring-col {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(40px, 7vh, 72px) 0 clamp(10px, 3vh, 28px);
+}
+
+.imp-ring {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 80vh);
+  aspect-ratio: 1;
+}
+
+.imp-ring-defs {
+  position: absolute;
+}
+
+.imp-ring-photos {
+  position: absolute;
+  inset: 0;
+}
+
+.imp-seg {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: #d9d0c2;
+  cursor: pointer;
+  opacity: 0.48;
+  filter: saturate(0.55) brightness(1.08);
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.imp-seg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.imp-seg.is-active {
+  opacity: 1;
+  filter: none;
+}
+
+/* A clipped button cannot show an outline, so focus is shown on the icon dot instead. */
+.imp-seg:focus-visible {
+  outline: none;
+}
+
+.imp-seg-icon {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 8.2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #4a4a4a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.imp-seg-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.imp-seg-icon.is-active {
+  background: #fff;
+  outline: 2px solid var(--imp-red);
+  outline-offset: 1px;
+}
+
+.imp-ring-photos:has(.imp-seg:focus-visible) ~ .imp-seg-icon.is-active {
+  outline: 2px solid #89502f;
+  outline-offset: 2px;
+}
+
+.imp-ring-centre {
+  position: absolute;
+  inset: 17%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffdf9;
+}
+
+.imp-centre-map {
+  position: absolute;
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+  fill: #d8cbbb;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.imp-centre-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84%;
+  text-align: center;
+  animation: imp-swap 0.4s ease both;
+}
+
+@keyframes imp-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.imp-centre-icon {
+  display: grid;
+  place-items: center;
+  width: 14%;
+  aspect-ratio: 1;
+  margin-bottom: 4%;
+  border: 1px solid #e7dccd;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--imp-red);
+}
+
+.imp-centre-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.imp-centre-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 6.5cqw, 2.1rem);
+  line-height: 1.1;
+}
+
+.imp-centre-text {
+  margin: 3% 0 0;
+  max-width: 24em;
+  font-size: clamp(0.68rem, 2.3cqw, 0.88rem);
+  line-height: 1.4;
+  color: #4a4a4a;
+}
+
+.imp-ring .imp-centre-text {
+  font-size: clamp(0.68rem, 2.3cqw, 0.88rem);
+  line-height: 1.4;
+}
+
+.imp-centre-detail {
+  margin: 3% 0 0;
+  font-size: clamp(0.62rem, 2cqw, 0.78rem);
+  color: #2b2b2b;
+}
+
+/* ---- Campaign mark, in the open lower-left of the ring (positioned against the ring) ---- */
+.imp-campaign {
+  position: absolute;
+  left: -7%;
+  bottom: -7%;
+  z-index: 3;
+  width: 40%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ---- Phones and small tablets: portrait and copy above the centered ring ---- */
+@media (max-width: 860px) {
+  .imp-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    column-gap: clamp(12px, 3vw, 28px);
+    row-gap: 24px;
+    height: auto;
+    min-height: 100%;
+    padding: 0 var(--imp-gutter) 56px;
+  }
+
+  .imp-portrait {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    margin: var(--imp-top) 0 0;
+  }
+
+  .imp-text {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0;
+    gap: clamp(12px, 3vw, 20px);
+    margin-top: var(--imp-top);
+  }
+
+  .imp-state {
+    width: min(100%, clamp(112px, 24vw, 200px));
+  }
+
+  .imp-ring-col {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: stretch;
+    padding: 16px 0 40px;
+  }
+
+  .imp-ring {
+    width: min(100%, 520px);
+  }
+
+  .imp-campaign {
+    left: 0;
+    bottom: -4%;
+    width: 36%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imp-centre-body {
+    animation: none;
+  }
+  .imp-seg,
+  .imp-seg-icon {
+    transition: none;
+  }
+}
